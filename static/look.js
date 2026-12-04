@@ -514,7 +514,10 @@ export async function loadLook() {
   ALLS().forEach(([key]) => (pend[key] ??= saved[key]));
   SWITCHES.forEach(([key]) => (pend[key] ??= saved[key]));
   $("sliders").innerHTML = SLIDERS.map(
-    ([title, entries]) => `<div class="sectitle">${title}</div>` + entries.map(sliderHTML).join(""),
+    ([title, entries]) =>
+      (title === "Color"
+        ? `<div class="sectitle withlink">${title}<a class="btn small" href="#calibration">Calibration</a></div>`
+        : `<div class="sectitle">${title}</div>`) + entries.map(sliderHTML).join(""),
   ).join("");
   ALLS().forEach(([key]) => {
     syncSlider(key);

@@ -65,6 +65,11 @@ addEventListener("hashchange", () => {
   if (page && page !== tab) show(page);
 });
 $("burger").onclick = () => $("sidebar").classList.toggle("open");
+// Each page's toolbar height, for what stays in view below it (a wrapped toolbar on a phone is taller).
+const toolbars = new ResizeObserver((entries) => {
+  for (const entry of entries) entry.target.parentElement.style.setProperty("--bar", `${entry.target.offsetHeight}px`);
+});
+document.querySelectorAll(".page > .toolbar").forEach((bar) => toolbars.observe(bar));
 // Closing or reloading the tab with unsaved changes: the browser asks.
 addEventListener("beforeunload", (e) => {
   if (unsaved()) e.preventDefault();

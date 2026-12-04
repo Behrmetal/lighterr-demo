@@ -492,6 +492,10 @@ a:hover {
   margin: var(--s3) var(--s2);
   background: var(--hairline-strong);
 }
+/* a divider before text that is empty (no unsaved changes, nothing queued) isn't drawn */
+.sep:has(+ .tbtext:empty) {
+  display: none;
+}
 .tbtext {
   color: var(--ink-muted);
   font-size: var(--fs-s);
@@ -499,6 +503,32 @@ a:hover {
 }
 .toolbar select {
   margin: 0 var(--s2);
+}
+@media (max-width: 700px) {
+  .toolbar {
+    padding: 0 var(--s2);
+  }
+  .tbtn {
+    min-width: 64px;
+    padding: 0 var(--s2);
+  }
+  .tbtext:empty,
+  .toolbar .grow {
+    display: none;
+  }
+  /* search on a row of its own, the two lists side by side below it */
+  .toolbar .search {
+    flex: 1 1 100%;
+    margin: 0 var(--s2) var(--s2);
+  }
+  .toolbar select {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 var(--s2) var(--s2);
+  }
+  .toolbar .search + select {
+    margin-right: 0;
+  }
 }
 /* controls */
 input,
@@ -689,6 +719,16 @@ label.chk.small {
 }
 .sectitle:first-child {
   margin-top: 0;
+}
+.sectitle.withlink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.sectitle .btn {
+  font-weight: 400;
+  text-decoration: none;
 }
 .help {
   font-size: var(--fs-s);
@@ -944,7 +984,8 @@ img.noimg {
   background: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: 10px;
-  overflow: hidden;
+  /* clip, not hidden: hidden would stop the poster below from staying in view */
+  overflow: clip;
   cursor: pointer;
 }
 .lpanel-in {
@@ -953,6 +994,11 @@ img.noimg {
   gap: 18px;
   padding: 16px;
   align-items: start;
+}
+/* a long episode list scrolls past the poster, which stays in view below the toolbar */
+.lpanel-in > .lposter {
+  position: sticky;
+  top: calc(var(--top) + var(--bar, var(--toolbar)) + 16px);
 }
 .lposter {
   border-radius: 6px;
