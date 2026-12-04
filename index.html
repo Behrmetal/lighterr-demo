@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>lighterr</title>
+    <script src="static/demo-data.js"></script>
+    <script src="static/demo.js"></script>
+    <script src="static/theme.js"></script>
+    <link rel="stylesheet" href="static/style.css" />
+    <link rel="icon" href="static/icon.svg" />
+  </head>
+  <body>
+    <svg class="sprite" width="0" height="0">
+      <defs>
+        <symbol id="i-bulb" viewBox="0 0 24 24">
+          <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" />
+        </symbol>
+        <symbol id="i-film" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6" /></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24">
+          <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" />
+          <circle cx="16" cy="6" r="2" />
+          <circle cx="10" cy="12" r="2" />
+          <circle cx="18" cy="18" r="2" />
+        </symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24">
+          <path
+            d="M10.52 4.85 10.67 2.09h2.66l.15 2.76 2.53 1.05 2.06-1.85 1.88 1.88-1.85 2.06 1.05 2.53 2.76.15v2.66l-2.76.15-1.05 2.53 1.85 2.06-1.88 1.88-2.06-1.85-2.53 1.05-.15 2.76h-2.66l-.15-2.76-2.53-1.05-2.06 1.85-1.88-1.88 1.85-2.06-1.05-2.53-2.76-.15v-2.66l2.76-.15 1.05-2.53-1.85-2.06 1.88-1.88 2.06 1.85z"
+          />
+          <circle cx="12" cy="12" r="3.2" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" /></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16" /></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 20h16" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
+        <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" /></symbol>
+        <symbol id="i-grip" viewBox="0 0 10 16">
+          <circle cx="2.5" cy="3" r="1.5" />
+          <circle cx="7.5" cy="3" r="1.5" />
+          <circle cx="2.5" cy="8" r="1.5" />
+          <circle cx="7.5" cy="8" r="1.5" />
+          <circle cx="2.5" cy="13" r="1.5" />
+          <circle cx="7.5" cy="13" r="1.5" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-cycle" viewBox="0 0 24 24">
+          <path d="M21 4v6h-6" />
+          <path d="M3 20v-6h6" />
+          <path d="M5.1 9a7.5 7.5 0 0 1 12.4-2.8L21 10" />
+          <path d="M3 14l3.5 3.8A7.5 7.5 0 0 0 18.9 15" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5V12l3 2" />
+        </symbol>
+        <symbol id="i-tv" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="12" rx="1.5" />
+          <path d="M8 20h8" />
+        </symbol>
+        <symbol id="i-dots" viewBox="0 0 24 24">
+          <circle cx="6" cy="12" r="1.2" />
+          <circle cx="12" cy="12" r="1.2" />
+          <circle cx="18" cy="12" r="1.2" />
+        </symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24">
+          <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+        </symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24">
+          <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+          <circle cx="12" cy="13" r="3.5" />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+          <path
+            d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="calib" id="calib" hidden>
+      <div class="calhead">
+        <b>Timing</b><span id="calstep"></span>
+        <div class="grow"></div>
+        <button class="btn small" id="calclose">Close</button>
+      </div>
+      <div class="calview"><video id="calvideo" playsinline muted></video><canvas id="calover"></canvas></div>
+      <div class="calfoot">
+        <div id="calmsg"></div>
+        <div class="inline wrap" id="calplay" hidden>
+          <select id="calplayer"></select
+          ><button class="btn primary" id="calgo" type="button">Play the clip</button>
+          <button class="btn" id="calrecheck" type="button" hidden>Check again</button
+          ><button class="btn" id="calself" type="button">I'll start it myself</button>
+        </div>
+        <div class="inline wrap">
+          <button class="btn primary" id="calapply" hidden>Save</button
+          ><button class="btn" id="calagain" hidden>Again</button>
+        </div>
+      </div>
+    </div>
+    <div class="gate" id="gate" hidden>
+      <div class="gatebox">
+        <div class="logo">
+          <svg><use href="#i-bulb" /></svg><span>lighterr</span>
+        </div>
+        <div id="gatebody"></div>
+      </div>
+    </div>
+    <header class="topbar">
+      <button class="iconbtn burger" id="burger" aria-label="Menu">
+        <svg><use href="#i-menu" /></svg>
+      </button>
+      <a class="logo" href="#home"
+        ><svg><use href="#i-bulb" /></svg><span>lighterr</span></a
+      >
+      <div class="grow"></div>
+      <div id="live" class="live"></div>
+      <details class="menu" id="profile">
+        <summary class="avatar" aria-label="Account">
+          <svg><use href="#i-user" /></svg>
+        </summary>
+        <div class="menubody">
+          <div class="who">Logged in as <b id="whoname"></b><span class="localnote">Local address: no login</span></div>
+          <a class="menuitem" href="#options" id="acctlink">Change login</a
+          ><button class="menuitem" id="logout">Log out</button>
+        </div>
+      </details>
+    </header>
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <a data-tab="home" href="#home"
+          ><svg><use href="#i-home" /></svg>Home</a
+        >
+        <a data-tab="library" href="#library"
+          ><svg><use href="#i-film" /></svg>Library<span class="badge count" id="libbadge" hidden></span
+        ></a>
+        <a data-tab="queue" href="#queue" class="sub" data-family="library"
+          >Queue<span class="badge count" id="qbadge" hidden></span
+        ></a>
+        <a data-tab="rooms" href="#rooms"
+          ><svg><use href="#i-bulb" /></svg>Rooms</a
+        >
+        <a data-tab="calibration" href="#calibration" class="sub" data-family="rooms">Calibration</a>
+        <a data-tab="adjustments" href="#adjustments"
+          ><svg><use href="#i-sliders" /></svg>Adjustments</a
+        >
+        <a data-tab="options" href="#options"
+          ><svg><use href="#i-gear" /></svg>Settings</a
+        >
+        <a data-tab="system" href="#system"
+          ><svg><use href="#i-pulse" /></svg>System<span class="badge" id="healthbadge" hidden></span
+        ></a>
+      </nav>
+      <div class="sidefoot" id="ver"></div>
+    </aside>
+    <main class="content">
+      <section id="home" class="page">
+        <div class="body">
+          <div class="hm">
+            <div class="hmalert" id="hmalert" hidden></div>
+            <div class="card hmhero" id="hmhero">
+              <div class="hmbg" id="hmbg"></div>
+              <div class="hmin">
+                <img class="hmpst" id="hmpst" alt="" hidden />
+                <div class="hmmain">
+                  <div class="hmtop">
+                    <span class="hmkick" id="hmkick"></span>
+                    <div class="hmctl">
+                      <label class="switch small" title="lighterr on or off"
+                        ><input type="checkbox" id="onoff" aria-label="lighterr on or off" /><span></span
+                      ></label>
+                      <label for="hbright">Brightness</label>
+                      <input type="range" id="hbright" min="0" max="1" step="0.01" />
+                      <output id="hbrightv" for="hbright"></output>
+                    </div>
+                  </div>
+                  <div class="hmnow" id="hmnow"></div>
+                </div>
+              </div>
+            </div>
+            <div class="hmcol">
+              <div class="card">
+                <a class="cardhead hmgo" href="#rooms"
+                  >Rooms<span class="grow"></span><svg class="hmchev"><use href="#i-chev" /></svg
+                ></a>
+                <div class="cardbody" id="hmrooms"></div>
+              </div>
+              <div class="card">
+                <a class="cardhead hmgo" href="#system"
+                  >System<span class="grow"></span><svg class="hmchev"><use href="#i-chev" /></svg
+                ></a>
+                <div class="cardbody"><div class="hmsys" id="hmsys"></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <a class="cardhead hmgo" href="#library"
+                >Library<span class="grow"></span><svg class="hmchev"><use href="#i-chev" /></svg
+              ></a>
+              <div class="cardbody" id="hmlib"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="library" class="page">
+        <div class="toolbar">
+          <button class="tbtn" id="sync">
+            <svg><use href="#i-refresh" /></svg><span>Refresh</span>
+          </button>
+          <button class="tbtn" id="procall" title="Analyze titles not yet analyzed">
+            <svg><use href="#i-play" /></svg><span>Analyze all</span>
+          </button>
+          <button class="tbtn danger" id="delall" title="Delete all analysis data">
+            <svg><use href="#i-trash" /></svg><span>Delete all</span>
+          </button>
+          <div class="sep"></div>
+          <div id="qlink" class="tbtext"></div>
+          <div class="grow"></div>
+          <input id="q" class="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search" />
+          <select id="sf" aria-label="Show">
+            <option value="">All</option>
+            <option value="notready">Not analyzed</option>
+            <option value="ready">Ready</option>
+          </select>
+          <select id="sort" aria-label="Sort">
+            <option value="az">Title (A–Z)</option>
+            <option value="za">Title (Z–A)</option>
+            <option value="new">Date added (newest)</option>
+            <option value="old">Date added (oldest)</option>
+          </select>
+        </div>
+        <div class="body">
+          <div id="procline" class="banner" hidden></div>
+          <div id="outd" class="banner outd" hidden>
+            <span id="outdtxt"></span><button class="btn small" id="outdgo">Update</button>
+            <div class="grow"></div>
+            <button class="btn small icon" id="outdx" title="Close" aria-label="Close">
+              <svg><use href="#i-x" /></svg>
+            </button>
+          </div>
+          <div id="libtabs" class="libtabs"></div>
+          <div id="lib" class="libwall"></div>
+        </div>
+      </section>
+      <section id="queue" class="page">
+        <div class="toolbar">
+          <button class="tbtn" id="qrefresh">
+            <svg><use href="#i-refresh" /></svg><span>Refresh</span>
+          </button>
+          <button class="tbtn" id="qresume" title="Resume analysis" hidden>
+            <svg><use href="#i-play" /></svg><span>Resume</span>
+          </button>
+          <div class="sep"></div>
+          <div id="qsummary" class="tbtext"></div>
+        </div>
+        <div class="body qbody">
+          <section class="qnow" id="qnow" aria-label="Analyzing" hidden>
+            <div class="qhero" id="qhero">
+              <div class="qinfo">
+                <div class="qeyebrow" id="qeyebrow">Analyzing</div>
+                <h1 id="qseries"></h1>
+                <div class="qep" id="qep"></div>
+                <div class="qstats" id="qstats"></div>
+              </div>
+            </div>
+            <div class="qspeed">
+              <div class="qspeedhead">
+                <span id="qspeedtext"></span>
+                <button class="qbtn" type="button" id="qpause" aria-label="Pause analysis" title="Pause">
+                  <svg><use href="#i-pause" /></svg>
+                </button>
+                <button class="qbtn" type="button" id="qcancel" aria-label="Remove from the queue" title="Cancel">
+                  <svg><use href="#i-x" /></svg>
+                </button>
+              </div>
+              <div class="qchart">
+                <canvas id="qchart" aria-label="Analysis speed (× real time)"></canvas>
+              </div>
+            </div>
+            <canvas class="qline" id="qline" aria-label="Progress"></canvas>
+          </section>
+          <section aria-labelledby="qnext-h">
+            <div class="qhead">
+              <h2 class="qh2" id="qnext-h">Queued <span id="qcount"></span></h2>
+              <div class="qseg" data-list="next" role="group" aria-label="Titles per page"></div>
+            </div>
+            <div class="qlist" id="qlist"></div>
+          </section>
+          <section aria-labelledby="qdone-h">
+            <div class="qhead">
+              <div class="qtitle">
+                <h2 class="qh2" id="qdone-h">Completed <span id="hcount"></span></h2>
+              </div>
+              <div class="qseg" data-list="done" role="group" aria-label="Titles per page"></div>
+            </div>
+            <div class="qlist" id="hlist"></div>
+          </section>
+        </div>
+      </section>
+      <div id="ask" class="ask" hidden>
+        <div class="askbox" role="dialog" aria-modal="true" aria-labelledby="asktitle">
+          <h3 id="asktitle"></h3>
+          <p id="asktext"></p>
+          <div class="askbtns">
+            <button class="btn" id="askno">Cancel</button><button class="btn danger" id="askyes"></button>
+          </div>
+        </div>
+      </div>
+      <section id="rooms" class="page">
+        <div class="toolbar">
+          <button class="tbtn primary" id="roomsave">
+            <svg><use href="#i-check" /></svg><span>Save</span>
+          </button>
+          <button class="tbtn" id="roomadd">
+            <svg><use href="#i-plus" /></svg><span>Add a room</span>
+          </button>
+          <div class="sep"></div>
+          <div id="roomsaved" class="tbtext"></div>
+        </div>
+        <div class="body rooms">
+          <div id="roomerror" class="banner" hidden></div>
+          <div class="pills" id="roompills"></div>
+          <div class="rvedit" id="roomedit" hidden>
+            <div class="rvstage">
+              <canvas
+                id="roomview"
+                tabindex="0"
+                aria-label="The TV and its lamps. Select a lamp to move it, or the TV to resize it."
+              ></canvas>
+              <p class="help rvhint" id="roomhint"></p>
+            </div>
+            <div class="rvside">
+              <div class="rvtitle">Lamps</div>
+              <div id="roomlist" class="rvlist"></div>
+              <div class="rvtitle second">Room</div>
+              <div id="roomrows" class="rvlist"></div>
+              <div class="roomacts" id="roomacts"></div>
+            </div>
+          </div>
+          <div class="help" id="roomrest"></div>
+        </div>
+        <div id="addroom" class="ask" hidden>
+          <div class="askbox wide" role="dialog" aria-modal="true" aria-labelledby="addtitle">
+            <h3 id="addtitle">Add a room</h3>
+            <div class="steps" id="addsteps"></div>
+            <div id="addbody"></div>
+            <div class="askbtns">
+              <button class="btn" id="addback">Cancel</button><button class="btn primary" id="addnext">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="adjustments" class="page">
+        <div class="toolbar">
+          <button class="tbtn primary" id="apply">
+            <svg><use href="#i-check" /></svg><span>Save</span>
+          </button>
+          <div class="sep"></div>
+          <div id="applied" class="tbtext"></div>
+        </div>
+        <div class="body look">
+          <div class="card">
+            <div class="cardhead">Adjustments</div>
+            <div class="cardbody">
+              <div id="sliders"></div>
+              <div id="decided"></div>
+              <button class="btn block" id="resetall">
+                <svg><use href="#i-undo" /></svg>Reset all to defaults
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="calibration" class="page">
+        <div class="body cb">
+          <h1>Calibration</h1>
+          <div class="card cbstart" id="cbstart">
+            <div>
+              <h2>Calibration wizard</h2>
+              <span class="muted">Calibrates timing, white point, color and brightness against the TV.</span>
+            </div>
+            <button class="btn primary" type="button" id="cbgo">Start the wizard</button>
+          </div>
+          <nav class="cbsteps" id="cbsteps" aria-label="Steps" hidden>
+            <button class="cbstep" type="button" data-step="setup"><span class="n">1</span><span>Setup</span></button>
+            <button class="cbstep" type="button" data-step="timing"><span class="n">2</span><span>Timing</span></button>
+            <button class="cbstep" type="button" data-step="white"><span class="n">3</span><span>White</span></button>
+            <button class="cbstep" type="button" data-step="colors">
+              <span class="n">4</span><span>Colors and brightness</span>
+            </button>
+            <button class="cbstep" type="button" data-step="review"><span class="n">5</span><span>Review</span></button>
+          </nav>
+          <section class="card cbsetup" id="cbsetup" hidden>
+            <h2>Setup</h2>
+            <div class="field">
+              <span class="fl">Calibration video</span>
+              <div class="cbclip" id="cbclip"></div>
+            </div>
+            <div class="field">
+              <span class="fl">Calibration</span>
+              <div class="cbmodes" role="group" aria-label="Which calibration">
+                <button class="cbmode" type="button" data-mode="quick" aria-pressed="true">
+                  <b>Quick</b><small>16 samples · about 30 min</small>
+                </button>
+                <button class="cbmode" type="button" data-mode="full" aria-pressed="false">
+                  <b>Full</b><small>48 samples · about 1 hour</small>
+                </button>
+              </div>
+            </div>
+            <div class="btns">
+              <button class="btn" type="button" data-cancel>Cancel</button
+              ><button class="btn primary" type="button" data-go="timing">Next</button>
+            </div>
+          </section>
+          <section class="cbtiming" id="cbtiming" hidden>
+            <div class="card cbhold" id="cbhold"></div>
+            <div class="card cbpanel" id="cbtimingpanel"></div>
+            <section class="card cboffset">
+              <h2>Timing</h2>
+              <div class="field">
+                <span class="fl">Measured</span>
+                <div id="cbmeasured"></div>
+              </div>
+              <div class="field">
+                <label for="cboff">Offset</label>
+                <div class="sl">
+                  <div class="top">
+                    <span class="name">The lamps against the TV</span><output id="cboffout"></output>
+                  </div>
+                  <div class="track"><input type="range" id="cboff" min="-0.5" max="0.5" step="0.01" /></div>
+                  <div class="ends"><span>Later</span><span>Earlier</span></div>
+                </div>
+              </div>
+            </section>
+          </section>
+          <section class="card cbboard" id="cbboard">
+            <div class="cbchart">
+              <canvas
+                id="cbchart"
+                aria-label="The colors the film and the lamps can show, on the CIE 1976 u′v′ chart, with each checked color as a point"
+              ></canvas>
+              <div class="cbside" id="cbside"></div>
+            </div>
+            <div class="cblegend">
+              <span
+                ><svg viewBox="0 0 22 10">
+                  <line x1="0" y1="5" x2="22" y2="5" class="film" /></svg
+                >Film (sRGB)</span
+              >
+              <span
+                ><svg viewBox="0 0 22 10"><line x1="0" y1="5" x2="22" y2="5" class="lamps" /></svg>Lamps, as
+                calibrated</span
+              >
+              <span
+                ><svg viewBox="0 0 22 10">
+                  <circle cx="4" cy="5" r="3.5" class="ring" />
+                  <line x1="8" y1="5" x2="15" y2="5" class="link" />
+                  <circle cx="18" cy="5" r="4" class="dot" /></svg
+                >Color asked for → what the lamps show</span
+              >
+            </div>
+          </section>
+          <div class="cbpending" id="cbpending" role="status" hidden>
+            <span><b id="cbpendingcount"></b></span>
+            <button class="btn" type="button" id="cbundo">Undo<kbd>Ctrl Z</kbd></button>
+            <button class="btn" type="button" id="cbcancel">Cancel</button>
+            <button class="btn primary" type="button" id="cbapply">Save</button>
+          </div>
+        </div>
+      </section>
+      <section id="options" class="page">
+        <div class="toolbar">
+          <button class="tbtn primary" id="setsave">
+            <svg><use href="#i-check" /></svg><span>Save</span>
+          </button>
+          <div class="sep"></div>
+          <div id="setsaved" class="tbtext"></div>
+        </div>
+        <div class="body narrow">
+          <div class="card">
+            <div class="cardhead">Media server</div>
+            <div class="cardbody">
+              <div class="field">
+                <label>Type</label>
+                <div>
+                  <div class="choice" id="mskind" role="group" aria-label="Media server">
+                    <button type="button" data-kind="jellyfin">Jellyfin or Emby</button
+                    ><button type="button" data-kind="plex">Plex</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Status</label>
+                <div>
+                  <div id="msstatus"></div>
+                  <div id="jfmsg" class="help strong"></div>
+                </div>
+              </div>
+              <form id="jfform">
+                <div class="field">
+                  <label for="jfurl">Address</label>
+                  <div><input id="jfurl" placeholder="http://jellyfin:8096" /></div>
+                </div>
+                <div class="field">
+                  <label for="jfkey">API key</label>
+                  <div>
+                    <input id="jfkey" type="password" autocomplete="off" />
+                    <div class="help">Jellyfin: Dashboard → API Keys. Emby: Settings → Advanced → API Keys.</div>
+                  </div>
+                </div>
+              </form>
+              <div id="plexpart" hidden>
+                <div class="field">
+                  <label>Account</label>
+                  <div id="plexaccount"></div>
+                </div>
+                <div class="field" id="plexserverrow" hidden>
+                  <label for="plexserver">Server</label>
+                  <div>
+                    <select id="plexserver"></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cardhead">
+              Lights
+              <div class="grow"></div>
+              <button class="btn small" id="lightadd" type="button">
+                <svg><use href="#i-plus" /></svg><span>Add</span>
+              </button>
+            </div>
+            <div id="lightpick" class="picker" hidden></div>
+            <div class="out" id="hueout" hidden>
+              <div class="outhead">
+                <b>Hue Bridge</b><span id="huelabel"></span><span class="muted" id="hueat"></span>
+                <span class="grow"></span>
+                <button class="btn small icon" id="pairagain" type="button" title="Re-pair" aria-label="Re-pair">
+                  <svg><use href="#i-cycle" /></svg></button
+                ><button class="btn small icon" id="hueremove" type="button" title="Remove" aria-label="Remove">
+                  <svg><use href="#i-x" /></svg>
+                </button>
+              </div>
+              <div class="outbody cardbody" id="huepair" hidden>
+                <div class="field">
+                  <label for="bridge">Bridge</label>
+                  <div>
+                    <div id="huefound"></div>
+                    <input id="bridge" placeholder="192.168.1.20" hidden />
+                    <div class="help" id="huehelp"></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label></label>
+                  <div>
+                    <button class="btn" id="pair" type="button">
+                      <svg><use href="#i-link" /></svg>Pair
+                    </button>
+                    <div class="help" id="pairmsg"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="out" id="hypout" hidden>
+              <div class="outhead">
+                <b>Hyperion / HyperHDR</b><span class="muted" id="hypmsg"></span><span class="grow"></span>
+                <button class="btn small" id="hyptest" type="button">
+                  <svg><use href="#i-play" /></svg><span>Show a test picture</span></button
+                ><button class="btn small icon" id="hypremove" type="button" title="Remove" aria-label="Remove">
+                  <svg><use href="#i-x" /></svg>
+                </button>
+              </div>
+              <form class="outbody cardbody" id="hypform">
+                <div class="field">
+                  <label for="hyphost">Address</label>
+                  <div>
+                    <div class="inline">
+                      <input id="hyphost" placeholder="hyperion.local" /><input
+                        id="hypport"
+                        type="number"
+                        min="1"
+                        max="65535"
+                        class="port"
+                        aria-label="Port"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="hyptoken">Token</label>
+                  <div>
+                    <input id="hyptoken" type="password" autocomplete="off" />
+                    <div class="help">Optional. <a href="#" id="hyptokenclear" hidden>Remove the saved token</a></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="hypprio">Priority</label>
+                  <div>
+                    <input id="hypprio" type="number" min="1" max="253" class="port" />
+                    <div class="help">Lower takes precedence. Default: 50.</div>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div class="empty small" id="lightsnone" hidden>None configured</div>
+          </div>
+          <div class="card">
+            <div class="cardhead">Analysis</div>
+            <div class="cardbody">
+              <div class="field">
+                <label for="auto_process">Automatic</label>
+                <div>
+                  <label class="switch"><input type="checkbox" id="auto_process" /><span></span></label>
+                  <div class="help">Analyzes new files in the background.</div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="only_when_idle">Only when idle</label>
+                <div>
+                  <label class="switch"><input type="checkbox" id="only_when_idle" /><span></span></label>
+                  <div class="help">Waits while something is playing.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cardhead">Theme</div>
+            <div class="cardbody"><div class="themerow" id="themes"></div></div>
+          </div>
+          <div class="card">
+            <div class="cardhead">
+              Integrations
+              <div class="grow"></div>
+              <button class="btn small" id="connadd" type="button">
+                <svg><use href="#i-plus" /></svg><span>Add</span>
+              </button>
+            </div>
+            <div id="connpick" class="picker" hidden></div>
+            <div id="conns"></div>
+            <div class="cardbody" id="connform" hidden>
+              <div class="field">
+                <label for="cnname">Name</label>
+                <div><input id="cnname" placeholder="Phone" /></div>
+              </div>
+              <div class="field">
+                <label for="cnurl">URL</label>
+                <div>
+                  <input id="cnurl" />
+                  <div class="help" id="cnurlhelp"></div>
+                </div>
+              </div>
+              <div class="field cn-ntfy">
+                <label for="cntopic">Topic</label>
+                <div><input id="cntopic" /></div>
+              </div>
+              <div class="field cn-ntfy">
+                <label for="cntoken">Token</label>
+                <div>
+                  <input id="cntoken" type="password" autocomplete="off" />
+                  <div class="help">Optional. <a href="#" id="cntokenclear" hidden>Remove the saved token</a></div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Events</label>
+                <div id="cnevents"></div>
+              </div>
+              <div class="field">
+                <label></label>
+                <div>
+                  <div class="inline wrap">
+                    <button class="btn primary" id="cnsave" type="button">
+                      <svg><use href="#i-check" /></svg><span id="cnsavelabel">Add</span></button
+                    ><button class="btn" id="cntest" type="button">
+                      <svg><use href="#i-bell" /></svg>Test</button
+                    ><button class="btn" id="cncancel" type="button">Cancel</button>
+                  </div>
+                  <div class="help strong" id="cnmsg"></div>
+                </div>
+              </div>
+            </div>
+            <form class="cardbody" id="mqform" hidden>
+              <div class="field">
+                <label for="mqhost">MQTT broker</label>
+                <div>
+                  <div class="inline">
+                    <input id="mqhost" placeholder="homeassistant.local" /><input
+                      id="mqport"
+                      type="number"
+                      min="1"
+                      max="65535"
+                      class="port"
+                      aria-label="Port"
+                    />
+                  </div>
+                  <div class="help">Requires Home Assistant's MQTT integration with discovery enabled.</div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mquser">Username</label>
+                <div><input id="mquser" autocomplete="off" /></div>
+              </div>
+              <div class="field">
+                <label for="mqpass">Password</label>
+                <div>
+                  <input id="mqpass" type="password" autocomplete="off" />
+                  <div class="help"><a href="#" id="mqpassclear" hidden>Remove the saved password</a></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mqtls">TLS</label>
+                <div>
+                  <label class="switch"><input type="checkbox" id="mqtls" /><span></span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mqprefix">Discovery prefix</label>
+                <div>
+                  <input id="mqprefix" placeholder="homeassistant" class="port wide" />
+                  <div class="help">Default: homeassistant</div>
+                </div>
+              </div>
+              <div class="field">
+                <label></label>
+                <div>
+                  <div class="inline wrap">
+                    <button class="btn primary" id="mqsave" type="submit">
+                      <svg><use href="#i-check" /></svg><span id="mqsavelabel">Add</span></button
+                    ><button class="btn" id="mqcancel" type="button">Cancel</button>
+                  </div>
+                  <div class="help strong" id="mqmsg"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="card" id="logincard">
+            <div class="cardhead">
+              Security
+              <div class="grow"></div>
+              <a class="cardlink" href="docs" target="_blank" rel="noopener">API documentation</a>
+            </div>
+            <div class="cardbody">
+              <form id="acctform">
+                <div class="field">
+                  <label for="authreq">Authentication</label>
+                  <div>
+                    <select id="authreq">
+                      <option value="always">Required</option>
+                      <option value="remote">Disabled for local addresses</option>
+                    </select>
+                    <div class="help">
+                      Local: 10.x, 172.16–31.x, 192.168.x. Behind a reverse proxy, set
+                      <code>LIGHTERR_TRUSTED_PROXIES</code> to its address.
+                    </div>
+                    <div class="help" id="authwhere"></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="acuser">Username</label>
+                  <div><input id="acuser" autocomplete="username" /></div>
+                </div>
+                <div class="field">
+                  <label for="accur">Current password</label>
+                  <div><input id="accur" type="password" autocomplete="current-password" /></div>
+                </div>
+                <div class="field">
+                  <label for="acnew">New password</label>
+                  <div>
+                    <input id="acnew" type="password" autocomplete="new-password" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="acconfirm">Confirm password</label>
+                  <div>
+                    <input id="acconfirm" type="password" autocomplete="new-password" />
+                    <div id="acmsg" class="help strong"></div>
+                  </div>
+                </div>
+              </form>
+              <div class="field">
+                <label for="apikey">API key</label>
+                <div>
+                  <div class="inline">
+                    <input id="apikey" class="keyfield" readonly spellcheck="false" /><button
+                      class="btn"
+                      id="keyshow"
+                      type="button"
+                    >
+                      Show</button
+                    ><button class="btn icon" id="copykey" type="button" title="Copy" aria-label="Copy">
+                      <svg><use href="#i-copy" /></svg></button
+                    ><button class="btn icon" id="newkey" type="button" title="Regenerate" aria-label="Regenerate">
+                      <svg><use href="#i-refresh" /></svg>
+                    </button>
+                  </div>
+                  <div class="help">Header: <code>X-Api-Key</code>. <code>/ping</code> needs no key.</div>
+                  <div id="keymsg" class="help strong"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="system" class="page">
+        <div class="toolbar">
+          <button class="tbtn" id="sysrefresh">
+            <svg><use href="#i-refresh" /></svg><span>Refresh</span>
+          </button>
+          <div class="sep"></div>
+          <div class="tbtext" id="sysinfo"></div>
+        </div>
+        <div class="body narrow">
+          <div class="card">
+            <div class="cardhead">Health</div>
+            <div class="cardbody" id="health"></div>
+          </div>
+          <div class="card">
+            <div class="cardhead">Tasks</div>
+            <div id="tasks"></div>
+          </div>
+          <div class="card">
+            <div class="cardhead">
+              Backups
+              <div class="grow"></div>
+              <label class="btn small" for="bkfile" title="Restore from file"
+                ><svg><use href="#i-up" /></svg><span>Restore from file</span></label
+              ><input type="file" id="bkfile" accept=".zip" hidden />
+              <button class="btn small" id="bknow" title="Back up now">
+                <svg><use href="#i-down" /></svg><span>Back up now</span>
+              </button>
+            </div>
+            <div id="backups"></div>
+            <div class="cardbody bkauto">
+              Interval: <input type="number" id="bkdays" min="1" max="365" /> days · Keep:
+              <input type="number" id="bkkeep" min="1" max="50" />
+              <span class="help">Includes settings and the library database. Analysis data is not included.</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cardhead">About</div>
+            <div class="cardbody" id="about"></div>
+          </div>
+          <div class="card">
+            <div class="cardhead">
+              Log
+              <div class="grow"></div>
+              <select id="loglevel" title="Log level">
+                <option value="info">Info</option>
+                <option value="debug">Debug</option>
+              </select>
+              <a class="cardlink" href="api/v1/system/logs/download">Download</a>
+            </div>
+            <pre class="log" id="logs"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="static/app.js"></script>
+  <div class="demo-note">Demo copy: saved data, simulated analysis. Nothing is connected.</div>
+<style>.demo-note{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:9999;padding:6px 12px;border-radius:999px;font:12px/1.4 Inter,system-ui,sans-serif;background:rgba(0,0,0,.72);color:#fff;pointer-events:none}@media(min-width:900px){.demo-note{bottom:auto;top:13px}}</style>
+</body>
+</html>
