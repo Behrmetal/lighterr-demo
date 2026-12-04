@@ -90,7 +90,6 @@ function renderHero(lib, settings) {
   else if (last) kick = `Last played ${ago(last.at).replace("Just now", "just now")}`;
   $("hmkick").textContent = kick;
   $("hmkick").classList.toggle("on", live || player.mode === "test");
-  $("hmhero").dataset.key = item ? keyOf(item) : "";
   $("hmpst").hidden = !item;
   $("hmbg").style.backgroundImage = item ? `url(${poster(artOf(item))})` : "";
   if (item && $("hmpst").getAttribute("src") !== poster(artOf(item))) $("hmpst").src = poster(artOf(item));
@@ -116,7 +115,9 @@ function renderHero(lib, settings) {
   ].filter(Boolean);
   const at = runtime ? Math.min(1, position / runtime) : 0;
   $("hmnow").innerHTML =
-    `<h2>${esc(item ? nameOf(item) : player.name)}</h2>` +
+    (item
+      ? `<h2><a class="hmtitle" href="#library" data-key="${esc(keyOf(item))}">${esc(nameOf(item))}</a></h2>`
+      : `<h2>${esc(player.name)}</h2>`) +
     `<div class="hmfacts">${facts.map(esc).join(' <span class="hmdot">·</span> ')}</div>` +
     line(item ? STRIPS.get(item.id) : null, { head: at, dim: !live, cls: "tall" }) +
     `<div class="hmtimes"><span>${fmt(position)}</span><span>${fmt(runtime)}</span></div>`;
@@ -307,11 +308,6 @@ $("home").addEventListener("click", (e) => {
     showTitle(row.dataset.key);
     location.hash = "#library";
   } else showLibrary(row.dataset.lib);
-});
-$("hmnow").addEventListener("click", () => {
-  if (!$("hmhero").dataset.key) return;
-  showTitle($("hmhero").dataset.key);
-  location.hash = "#library";
 });
 
 // --- the live controls: on/off and the overall brightness, saved as they change; the lamps follow at once ---

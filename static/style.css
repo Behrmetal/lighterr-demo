@@ -2649,14 +2649,19 @@ a.cardhead.hmgo:hover {
   font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
 }
-.hmnow {
-  cursor: pointer;
-}
 .hmnow h2 {
   margin: 6px 0 4px;
   font-size: 25px;
   letter-spacing: -0.01em;
   line-height: 1.2;
+}
+.hmtitle {
+  color: inherit;
+  text-decoration: none;
+}
+.hmtitle:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .hmfacts {
   color: var(--ink-soft);
