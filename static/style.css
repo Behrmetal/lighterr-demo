@@ -512,22 +512,33 @@ a:hover {
     min-width: 64px;
     padding: 0 var(--s2);
   }
+  /* at most two rows: the buttons, then the search and the lists; the queue note is on Home and the Queue page */
   .tbtext:empty,
-  .toolbar .grow {
+  #qlink,
+  .sep:has(+ #qlink) {
     display: none;
   }
-  /* search on a row of its own, the two lists side by side below it */
+  .toolbar .grow:has(+ .search) {
+    flex: 0 0 100%;
+    height: 0;
+  }
+  /* the row shared out by what each needs to show: "Search", "All", "Title (A–Z)" */
   .toolbar .search {
-    flex: 1 1 100%;
-    margin: 0 var(--s2) var(--s2);
+    flex: 4 1 0;
+    min-width: 0;
+    margin: 0 0 var(--s2) var(--s2);
   }
   .toolbar select {
-    flex: 1 1 0;
+    flex: 3 1 0;
     min-width: 0;
-    margin: 0 var(--s2) var(--s2);
+    padding-inline: 6px;
+    margin: 0 0 var(--s2) var(--s2);
   }
-  .toolbar .search + select {
-    margin-right: 0;
+  .toolbar select:last-child {
+    flex-grow: 5;
+  }
+  .toolbar select:last-child {
+    margin-right: var(--s2);
   }
 }
 /* controls */
