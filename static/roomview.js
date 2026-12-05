@@ -10,7 +10,7 @@ const ZF = 0.55;
 const TV_TOP = 0.42;
 const WALL_Z = 0;
 const ON_WALL = WALL_Z + 0.03; // where a wall lamp is drawn: on the wall, a little in front of it
-const SNAP = 0.25; // a lamp brought within 25 cm of the wall goes onto it
+const NEAR = 0.05; // the closest a standing lamp comes to the wall; only On the wall puts it on the wall
 const REACH = 12; // how far from the TV a lamp can go, in metres
 const MAX_HEIGHT = 3.2;
 const ACCENT = [245, 165, 36];
@@ -541,9 +541,7 @@ export function roomEditor({ canvas, list, hint, onEdit, onIdentify }) {
       w.y = clamp(hit[1] + drag.off[1], 0.05, MAX_HEIGHT);
     } else {
       w.x = clamp(hit[0] + drag.off[0], -REACH, REACH);
-      const z = hit[2] + drag.off[2];
-      lamp.wall = z < WALL_Z + SNAP;
-      w.z = lamp.wall ? ON_WALL : clamp(z, WALL_Z + SNAP, REACH);
+      w.z = clamp(hit[2] + drag.off[2], WALL_Z + NEAR, REACH);
     }
     fromWorld(lamp, w);
     edited(drag.i);
@@ -670,7 +668,7 @@ export function roomEditor({ canvas, list, hint, onEdit, onIdentify }) {
     const w = world(lamp);
     if (f === "x") w.x = clamp(v, -REACH, REACH);
     if (f === "y") w.y = clamp(v, 0.05, MAX_HEIGHT);
-    if (f === "z") w.z = WALL_Z + clamp(v, SNAP, REACH);
+    if (f === "z") w.z = WALL_Z + clamp(v, NEAR, REACH);
     fromWorld(lamp, w);
     edited(sel);
   });

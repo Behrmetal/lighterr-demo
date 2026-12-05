@@ -531,6 +531,20 @@ addEventListener("resize", () => {
   if (box) drawLines(box);
 });
 ["q", "sf", "sort"].forEach((id) => ($(id).oninput = render));
+// Phones: the search box opens in place of the lists; closing it clears the search.
+function searchOpen(open) {
+  $("q").closest(".toolbar").classList.toggle("searching", open);
+  $("qopen").setAttribute("aria-expanded", String(open));
+  if (open) return $("q").focus();
+  if ($("q").value) {
+    $("q").value = "";
+    render();
+  }
+}
+$("qopen").onclick = () => searchOpen($("qopen").getAttribute("aria-expanded") !== "true");
+$("q").addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("qopen").getAttribute("aria-expanded") === "true") searchOpen(false);
+});
 $("outdgo").onclick = async () => {
   await api("api/v1/library/reprocess-outdated", { method: "POST" });
   loadLibrary();

@@ -62,6 +62,10 @@
           <circle cx="7.5" cy="13" r="1.5" />
         </symbol>
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4.2-4.2" />
+        </symbol>
         <symbol id="i-cycle" viewBox="0 0 24 24">
           <path d="M21 4v6h-6" />
           <path d="M3 20v-6h6" />
@@ -233,6 +237,9 @@
           </button>
           <button class="tbtn danger" id="delall" title="Delete all analysis data">
             <svg><use href="#i-trash" /></svg><span>Delete all</span>
+          </button>
+          <button class="tbtn searchbtn" id="qopen" type="button" aria-expanded="false" aria-controls="q">
+            <svg><use href="#i-search" /></svg><span>Search</span>
           </button>
           <div class="sep"></div>
           <div id="qlink" class="tbtext"></div>
