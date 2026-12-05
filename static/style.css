@@ -4032,45 +4032,12 @@ select.small {
   outline-offset: 2px;
 }
 /* white: the lamps' white from warm to cool, neutral in the middle; the handle moves by transform */
-.cbkbar {
-  position: relative;
-  height: 30px;
-  margin-top: 18px;
-  border-radius: var(--r-card);
-  box-shadow:
-    inset 0 0 0 1px oklch(100% 0 0 / 0.18),
-    0 0 0 1px var(--hairline-strong);
-  cursor: ew-resize;
-  touch-action: none;
-  outline: none;
-}
-.cbkbar:focus-visible {
-  box-shadow:
-    inset 0 0 0 1px oklch(100% 0 0 / 0.18),
-    0 0 0 2px var(--accent);
-}
-.cbkbar .neutral {
-  position: absolute;
-  left: 50%;
-  top: -18px;
-  transform: translateX(-50%);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-faint);
-}
-.cbkbar .handle {
-  position: absolute;
-  top: -6px;
-  bottom: -6px;
-  left: 0;
-  width: 6px;
+/* the white: a strip from warmer to cooler under the slider, as the Color slider's */
+.pic .kpill {
+  height: 6px;
+  margin: 5px 0;
   border-radius: 3px;
-  background: var(--ink);
-  box-shadow:
-    0 0 0 1.5px var(--deep),
-    0 2px 6px oklch(0% 0 0 / 0.4);
-  will-change: transform;
-  pointer-events: none;
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.12);
 }
 /* changes made on the chart, waiting to be applied */
 .cbpending {
@@ -4273,9 +4240,17 @@ select.small {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px 12px;
 }
+/* phones: a list of the themes instead of the tiles */
+.themesel {
+  display: none;
+  width: 100%;
+}
 @media (max-width: 600px) {
   .themerow {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: none;
+  }
+  .themesel {
+    display: block;
   }
 }
 .themetile {

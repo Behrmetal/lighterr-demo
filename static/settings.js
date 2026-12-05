@@ -120,15 +120,19 @@ function renderThemes() {
       `<span class="side"><i></i><i></i><i></i></span><span class="main"><span class="box"><i></i><i></i><b></b>` +
       `</span></span></span>${name}</button>`,
   ).join("");
+  $("themesel").innerHTML = THEMES.map(
+    ([id, name]) => `<option value="${id}"${id === THEME ? " selected" : ""}>${name}</option>`,
+  ).join("");
 }
-$("themes").onclick = (e) => {
-  const tile = e.target.closest("[data-theme-id]");
-  if (!tile || tile.dataset.themeId === THEME) return;
-  THEME = tile.dataset.themeId;
+function chooseTheme(id) {
+  if (!id || id === THEME) return;
+  THEME = id;
   applyTheme(THEME);
   renderThemes();
   dirty();
-};
+}
+$("themes").onclick = (e) => chooseTheme(e.target.closest("[data-theme-id]")?.dataset.themeId);
+$("themesel").onchange = () => chooseTheme($("themesel").value);
 
 // --- media server: Jellyfin or Emby by address and key; Plex by signing in at plex.tv ---
 const SERVERNAME = { jellyfin: "Jellyfin", emby: "Emby", plex: "Plex" };

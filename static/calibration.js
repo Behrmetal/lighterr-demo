@@ -863,46 +863,19 @@ const kbarStops = () =>
   ).join(",");
 const ktext = (K) => `${K} K` + (Math.abs(K - 6500) < 60 ? " (neutral)" : K < 6500 ? " (warmer)" : " (cooler)");
 function syncWhite() {
-  const bar = $("cbkbar"),
-    line = $("cbkline"),
+  const input = $("cbk"),
     out = $("cbkout");
-  if (bar && line) {
-    line.style.transform = `translateX(${Math.round(((S.white - KMIN) / (KMAX - KMIN)) * (bar.clientWidth - 6))}px)`;
-    bar.setAttribute("aria-valuenow", S.white);
-    bar.setAttribute("aria-valuetext", ktext(S.white));
+  if (input) {
+    input.value = S.white;
+    input.setAttribute("aria-valuetext", ktext(S.white));
   }
   if (out) out.textContent = ktext(S.white);
 }
 function wireWhiteBar() {
-  const bar = $("cbkbar");
-  if (!bar) return;
-  const atX = (e) => {
-    const b = bar.getBoundingClientRect();
-    setWhite(KMIN + ((e.clientX - b.left - 3) / (b.width - 6)) * (KMAX - KMIN));
-    redraw();
-  };
-  bar.onpointerdown = (e) => {
-    bar.setPointerCapture(e.pointerId);
-    bar.dragging = true;
-    bar.focus();
-    atX(e);
-  };
-  bar.onpointermove = (e) => {
-    if (bar.dragging) atX(e);
-  };
-  bar.onpointerup = bar.onpointercancel = () => (bar.dragging = false);
-  bar.onkeydown = (e) => {
-    const to = {
-      ArrowLeft: S.white - 50,
-      ArrowDown: S.white - 50,
-      ArrowRight: S.white + 50,
-      ArrowUp: S.white + 50,
-      Home: KMIN,
-      End: KMAX,
-    }[e.key];
-    if (to === undefined) return;
-    e.preventDefault();
-    setWhite(to);
+  const input = $("cbk");
+  if (!input) return;
+  input.oninput = () => {
+    setWhite(+input.value);
     redraw();
   };
 }
@@ -989,11 +962,11 @@ function renderSide() {
       ${barsBox}`;
   } else if (mode === "white") {
     side.innerHTML = `<h3>White <small>about 1 min</small></h3>
-      <p>Show a white or light gray picture on the TV. Drag the bar until the lamps' white matches the TV.</p>
-      <div class="sl"><div class="top"><span class="name">The lamps' white</span><output id="cbkout"></output></div>
-        <div class="cbkbar" id="cbkbar" role="slider" tabindex="0" aria-label="The lamps' white, from warmer to cooler" aria-valuemin="${KMIN}" aria-valuemax="${KMAX}"
-          style="background:linear-gradient(90deg,${kbarStops()})"><span class="neutral">Neutral</span><span class="handle" id="cbkline"></span></div>
-        <div class="ends"><span>Warmer</span><span>Cooler</span></div></div>
+      <p>Show a white or light gray picture on the TV. Move the slider until the lamps' white matches the TV.</p>
+      <div class="sl"><div class="top"><span class="name"><label for="cbk">The lamps' white</label></span><output id="cbkout"></output></div>
+        <div class="pic" style="--h: 16px"><div class="kpill" style="background:linear-gradient(90deg,${kbarStops()})"></div>
+          <input type="range" id="cbk" min="${KMIN}" max="${KMAX}" step="50"></div>
+        <div class="ends"><span>Warmer</span><span>Neutral</span><span>Cooler</span></div></div>
       ${loupeBox(true)}
       <div class="help" id="cbmsg"></div>
       <div class="btns"><button class="btn" type="button" data-go="timing">Back</button><button class="btn primary" type="button" data-whitesave>Save &amp; Next</button></div>`;
