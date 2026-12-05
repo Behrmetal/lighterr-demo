@@ -11,14 +11,14 @@ import { loadSettings, pairState, mqState, settingsDiscard, settingsUnsaved } fr
 import { loadSystem, renderHealth } from "./system.js";
 import "./rgb.js";
 
-// Lamps became Rooms, and Tuning became Adjustments (once Look, then Style): old bookmarks still land there.
-const MOVED = { lamps: "rooms", tuning: "adjustments", look: "adjustments", style: "adjustments", settings: "options" };
+// Pages under their earlier names: old bookmarks still land on them.
+const MOVED = { lamps: "rooms", tuning: "lighting", look: "lighting", style: "lighting", adjustments: "lighting", settings: "options" };
 const hashPage = () => MOVED[location.hash.slice(1)] || location.hash.slice(1);
 export let tab = hashPage() || "home";
 // The pages whose changes wait for Save (or Apply): whether something is unsaved, and how to drop it.
 const HELD = {
   rooms: [roomsUnsaved, roomsDiscard],
-  adjustments: [lookUnsaved, lookDiscard],
+  lighting: [lookUnsaved, lookDiscard],
   options: [settingsUnsaved, settingsDiscard],
 };
 const unsaved = () => !!HELD[tab]?.[0]();
@@ -54,7 +54,7 @@ export async function show(page) {
     library: loadLibrary,
     queue: loadQueue,
     rooms: loadRooms,
-    adjustments: loadLook,
+    lighting: loadLook,
     calibration: loadCalibration,
     options: loadSettings,
     system: loadSystem,

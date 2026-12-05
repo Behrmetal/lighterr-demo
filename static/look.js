@@ -1,4 +1,4 @@
-// The Adjustments page: the look's sliders, drawn as what they do, and the switches still being decided.
+// The Lighting page: the look's sliders, drawn as what they do, and the switches still being decided.
 import { $, api, cssVar, esc, icon, LINL, srgb, stripes } from "./shared.js";
 
 // The light range's ends are perceived brightness (the cube root of a share of the lamps' light), shown as such, so the
