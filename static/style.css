@@ -3864,11 +3864,25 @@ select.small {
   display: none;
 }
 @media (max-width: 960px) {
+  /* the chart in a box of its own with its legend under it, the panel below them */
+  .cbboard {
+    display: flex;
+    flex-direction: column;
+  }
   .cbchart {
+    display: contents;
+  }
+  .cbchart > canvas {
+    position: relative;
+    width: 100%;
     height: auto;
     aspect-ratio: 1.08;
   }
+  .cblegend {
+    order: 1;
+  }
   .cbside {
+    order: 2;
     position: static;
     width: auto;
     box-shadow: none;
