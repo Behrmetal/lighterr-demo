@@ -418,8 +418,9 @@ async function open(title, animate) {
   busy = true;
   const bounds = box.getBoundingClientRect();
   const image = box.querySelector(".lposter");
-  // Clear of the sticky top bar and toolbar.
-  window.scrollTo({ top: bounds.top + scrollY - 124, behavior: still ? "auto" : "smooth" });
+  // Clear of the sticky top bar and toolbar, whose height differs on phones.
+  const clear = $("library").querySelector(".toolbar").getBoundingClientRect().bottom + 16;
+  window.scrollTo({ top: bounds.top + scrollY - clear, behavior: still ? "auto" : "smooth" });
   await Promise.all([
     glide(before),
     anim(box, [{ clipPath: clipTo(from, bounds) }, { clipPath: "inset(0 0 0 0 round 10px)" }]),
@@ -484,6 +485,20 @@ async function close() {
   posterCard.style.visibility = "";
 }
 
+// Opening another title while one is open: the open one goes at once, and the page keeps `keep` (the poster clicked)
+// where it is on screen, so the new title opens from where the pointer is. Animating the close as well would move
+// everything below it up by the open title's height, far from the pointer.
+function drop(keep) {
+  const box = $("lib").querySelector(".lpanel");
+  const posterCard = PICK && cardOf(PICK);
+  PICK = null;
+  if (!box) return;
+  const at = keep.getBoundingClientRect().top;
+  box.remove();
+  if (posterCard) posterCard.hidden = false;
+  window.scrollBy(0, keep.getBoundingClientRect().top - at);
+}
+
 // --- clicks ---
 $("lib").addEventListener(
   "error",
@@ -511,7 +526,7 @@ $("lib").addEventListener("click", async (e) => {
   if (button?.dataset.close !== undefined || (e.target.closest(".lpanel") && !button)) return close();
   const picked = e.target.closest(".lcard");
   if (!picked) return;
-  if (PICK) await close();
+  if (PICK) drop(picked);
   PICK = picked.dataset.pick;
   const title = titles().find((candidate) => candidate.key === PICK);
   if (title) open(title, true);

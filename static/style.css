@@ -1003,6 +1003,10 @@ img.noimg {
   background: color-mix(in oklch, #f5a524 85%, black);
   color: #1d1606;
 }
+/* the browser's scroll anchoring would fight the opening and closing below */
+#lib {
+  overflow-anchor: none;
+}
 /* the open title */
 .lpanel {
   grid-column: 1 / -1;
