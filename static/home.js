@@ -1,7 +1,7 @@
 // The Home page: what plays or played last, the rooms, the system's state and the library at a glance. Every title,
 // row and figure goes to the page it comes from.
 import { $, ago, api, bytes, esc, fmt, ms, plural } from "./shared.js";
-import { STATUS } from "./app.js";
+import { STATUS, arriveAt } from "./app.js";
 import { linkName, showRoom } from "./rooms.js";
 import { showLibrary, showTitle, titleState } from "./library.js";
 import { LIGHT_GAP, pend, saved } from "./look.js";
@@ -168,25 +168,31 @@ function renderSystem(slowData) {
   const errors = slowData.checks.filter((check) => check.level === "error");
   const lightsDown = errors.some((check) => /Hue Bridge/.test(check.message));
   const backup = slowData.tasks.find((task) => task.id === "backup");
-  const tile = (label, value, state, to) =>
-    `<a class="hmsy" href="#${to === "settings" ? "options" : to}"><span>${esc(label)}</span><b class="${state}">${state ? "<i></i>" : ""}${esc(value)}</b></a>`;
+  const tile = (label, value, state, to, at) =>
+    `<a class="hmsy" href="#${to === "settings" ? "options" : to}" data-at="${at}"><span>${esc(label)}</span><b class="${state}">${state ? "<i></i>" : ""}${esc(value)}</b></a>`;
   const down = serverDown();
   const server = STATUS.setup.jellyfin
-    ? tile(STATUS.server_name || "Media server", down ? "Unreachable" : "Connected", down ? "bad" : "ok", "settings")
-    : tile("Media server", "Not configured", "bad", "settings");
+    ? tile(
+        STATUS.server_name || "Media server",
+        down ? "Unreachable" : "Connected",
+        down ? "bad" : "ok",
+        "settings",
+        "setmedia",
+      )
+    : tile("Media server", "Not configured", "bad", "settings", "setmedia");
   const lights = STATUS.paired
-    ? tile("Hue Bridge", lightsDown ? "Unreachable" : "Connected", lightsDown ? "bad" : "ok", "settings")
+    ? tile("Hue Bridge", lightsDown ? "Unreachable" : "Connected", lightsDown ? "bad" : "ok", "settings", "setlights")
     : STATUS.hyperion
-      ? tile("Hyperion", "Configured", "ok", "settings")
-      : tile("Lights", "Not configured", "bad", "settings");
+      ? tile("Hyperion", "Configured", "ok", "settings", "setlights")
+      : tile("Lights", "Not configured", "bad", "settings", "setlights");
   const issues = slowData.checks.length;
   $("hmsys").innerHTML =
     server +
     lights +
-    tile("Health", issues ? plural(issues, "issue") : "OK", issues ? "bad" : "ok", "system") +
-    tile("Last sync", ago(STATUS.processor?.last_sync), "", "system") +
-    tile("Last backup", ago(backup?.last_run), "", "system") +
-    tile("Analysis data", slowData.system ? bytes(slowData.system.tracks.bytes) : "–", "", "system");
+    tile("Health", issues ? plural(issues, "issue") : "OK", issues ? "bad" : "ok", "system", "syshealth") +
+    tile("Last sync", ago(STATUS.processor?.last_sync), "", "system", "systasks") +
+    tile("Last backup", ago(backup?.last_run), "", "system", "sysbackups") +
+    tile("Analysis data", slowData.system ? bytes(slowData.system.tracks.bytes) : "–", "", "system", "sysabout");
   const first = errors[0];
   $("hmalert").hidden = !first;
   if (first)
@@ -298,6 +304,8 @@ export async function loadHome() {
 
 // --- clicks: a title opens in the Library, a room in Rooms ---
 $("home").addEventListener("click", (e) => {
+  const card = e.target.closest("[data-at]");
+  if (card) arriveAt(card.dataset.at);
   const row = e.target.closest("[data-room], [data-key], [data-lib]");
   if (!row) return;
   if (row.dataset.room !== undefined) {

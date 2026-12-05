@@ -1,7 +1,7 @@
 // The Library page: what is processed and what isn't, as a wall of posters grouped by the media server's libraries.
 // A title opens where it sits, growing from its poster to the wall's full width while the posters below slide down:
 // its seasons as tabs and each episode's color line, as in the Queue. Badges and buttons say what is left to do.
-import { $, api, ask, cssVar, esc, icon, plural, stripes } from "./shared.js";
+import { $, api, ask, bringIntoView, cssVar, esc, icon, plural, stripes } from "./shared.js";
 import { STATUS } from "./app.js";
 
 let LIB = null; // api/v1/library
@@ -43,7 +43,7 @@ export async function loadLibrary() {
     WANT = null;
     if (want) {
       PICK = want.key;
-      open(want, false).then(() => cardOf(want.key)?.scrollIntoView({ block: "center" }));
+      open(want, false).then(() => bringIntoView($("lib").querySelector(".lpanel")));
     }
   }
 }
@@ -418,9 +418,7 @@ async function open(title, animate) {
   busy = true;
   const bounds = box.getBoundingClientRect();
   const image = box.querySelector(".lposter");
-  // Clear of the sticky top bar and toolbar, whose height differs on phones.
-  const clear = $("library").querySelector(".toolbar").getBoundingClientRect().bottom + 16;
-  window.scrollTo({ top: bounds.top + scrollY - clear, behavior: still ? "auto" : "smooth" });
+  bringIntoView(box);
   await Promise.all([
     glide(before),
     anim(box, [{ clipPath: clipTo(from, bounds) }, { clipPath: "inset(0 0 0 0 round 10px)" }]),

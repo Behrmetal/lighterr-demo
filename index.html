@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <head><meta name="robots" content="noindex">
+  <head>
     <meta name="robots" content="noindex, nofollow" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -204,22 +204,16 @@
             </div>
             <div class="hmcol">
               <div class="card">
-                <a class="cardhead hmgo" href="#rooms"
-                  >Rooms<span class="grow"></span><svg class="hmchev"><use href="#i-chev" /></svg
-                ></a>
+                <a class="cardhead hmgo" href="#rooms">Rooms</a>
                 <div class="cardbody" id="hmrooms"></div>
               </div>
               <div class="card">
-                <a class="cardhead hmgo" href="#system"
-                  >System<span class="grow"></span><svg class="hmchev"><use href="#i-chev" /></svg
-                ></a>
+                <a class="cardhead hmgo" href="#system">System</a>
                 <div class="cardbody"><div class="hmsys" id="hmsys"></div></div>
               </div>
             </div>
             <div class="card">
-              <a class="cardhead hmgo" href="#library"
-                >Library<span class="grow"></span><svg class="hmchev"><use href="#i-chev" /></svg
-              ></a>
+              <a class="cardhead hmgo" href="#library">Library</a>
               <div class="cardbody" id="hmlib"></div>
             </div>
           </div>
@@ -503,7 +497,7 @@
           <div id="setsaved" class="tbtext"></div>
         </div>
         <div class="body narrow">
-          <div class="card">
+          <div class="card" id="setmedia">
             <div class="cardhead">Media server</div>
             <div class="cardbody">
               <div class="field">
@@ -549,7 +543,7 @@
               </div>
             </div>
           </div>
-          <div class="card">
+          <div class="card" id="setlights">
             <div class="cardhead">
               Lights
               <div class="grow"></div>
@@ -839,15 +833,15 @@
           <div class="tbtext" id="sysinfo"></div>
         </div>
         <div class="body narrow">
-          <div class="card">
+          <div class="card" id="syshealth">
             <div class="cardhead">Health</div>
             <div class="cardbody" id="health"></div>
           </div>
-          <div class="card">
+          <div class="card" id="systasks">
             <div class="cardhead">Tasks</div>
             <div id="tasks"></div>
           </div>
-          <div class="card">
+          <div class="card" id="sysbackups">
             <div class="cardhead">
               Backups
               <div class="grow"></div>
@@ -865,7 +859,7 @@
               <span class="help">Includes settings and the library database. Analysis data is not included.</span>
             </div>
           </div>
-          <div class="card">
+          <div class="card" id="sysabout">
             <div class="cardhead">About</div>
             <div class="cardbody" id="about"></div>
           </div>

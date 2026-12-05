@@ -52,6 +52,13 @@ export const icon = (name) => `<svg><use href="#i-${name}"/></svg>`;
 export const LAMPCOL = ["#f5a524", "#5d9cec", "#5fb85f", "#e2594d", "#a98be8", "#4fc1d6", "#e8a33c", "#c0c8d6"];
 
 export const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Scroll an element to just below the top bar and its page's toolbar, whose height differs on phones.
+export function bringIntoView(el) {
+  const bar = el.closest(".page")?.querySelector(".toolbar");
+  const clear = (bar ? bar.getBoundingClientRect().bottom : parseFloat(cssVar("--top"))) + 16;
+  window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - clear, behavior: still ? "auto" : "smooth" });
+}
 // What isn't there: brightness the lamps never produce (Look), colors not known yet (Queue). The darkest ground with
 // faint diagonal lines, which stay put as an edge moves.
 export function stripes(ctx, x0, y0, x1, y1) {

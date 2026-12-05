@@ -1,5 +1,5 @@
 // lighterr's page: navigation between its pages, the status polled from the server, and the start.
-import { $, api, ask, esc, fmt, ms } from "./shared.js";
+import { $, api, ask, bringIntoView, esc, fmt, ms } from "./shared.js";
 import { start } from "./gate.js";
 import { loadHome } from "./home.js";
 import { loadLibrary } from "./library.js";
@@ -22,11 +22,15 @@ const HELD = {
   options: [settingsUnsaved, settingsDiscard],
 };
 const unsaved = () => !!HELD[tab]?.[0]();
+// A card to scroll to once the next page has loaded (a link on Home names it with data-at).
+let AT = null;
+export const arriveAt = (id) => (AT = id);
 export async function show(page) {
   // Leaving a page with unsaved changes asks first, and drops them.
   if (page !== tab && unsaved()) {
     if (!(await ask("Leave without saving?", "", "Leave"))) {
       history.replaceState(null, "", "#" + tab);
+      AT = null;
       return;
     }
     HELD[tab][1]();
@@ -49,7 +53,7 @@ export async function show(page) {
           (link.dataset.tab === family || link.dataset.family === family),
       ),
     );
-  ({
+  const loaded = {
     home: loadHome,
     library: loadLibrary,
     queue: loadQueue,
@@ -58,7 +62,10 @@ export async function show(page) {
     calibration: loadCalibration,
     options: loadSettings,
     system: loadSystem,
-  })[page]?.();
+  }[page]?.();
+  const at = AT;
+  AT = null;
+  if (at) Promise.resolve(loaded).then(() => $(at) && bringIntoView($(at)));
 }
 addEventListener("hashchange", () => {
   const page = hashPage();

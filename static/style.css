@@ -2609,16 +2609,6 @@ a.cardhead.hmgo {
 a.cardhead.hmgo:hover {
   background: var(--raised);
 }
-.hmchev {
-  width: 16px;
-  height: 16px;
-  transform: rotate(-90deg);
-  opacity: 0;
-  transition: opacity 0.12s;
-}
-.card:hover .hmchev {
-  opacity: 0.7;
-}
 /* the color line: known part, playhead, what follows the stop shaded */
 .hmline {
   position: relative;
